@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Know Your India</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body{
+            min-height:100vh;
+            background: linear-gradient(
+                to bottom,
+                #ff9933 0%,
+                #ffffff 50%,
+                #138808 100%
+            );
+            padding:30px;
+        }
+
+        .container{
+            max-width:1000px;
+            margin:auto;
+            background: rgba(255,255,255,0.9);
+            padding:30px;
+            border-radius:20px;
+            box-shadow:0 8px 20px rgba(0,0,0,0.2);
+            text-align:center;
+        }
+
+        h1{
+            font-size:45px;
+            color:#000080;
+            margin-bottom:10px;
+        }
+
+        p{
+            color:#444;
+            margin-bottom:25px;
+            font-size:18px;
+        }
+
+        .flag{
+            font-size:60px;
+            margin-bottom:20px;
+        }
+
+        .buttons{
+            margin-bottom:30px;
+        }
+
+        button{
+            padding:12px 25px;
+            margin:10px;
+            border:none;
+            border-radius:10px;
+            font-size:18px;
+            cursor:pointer;
+            color:white;
+            transition:0.3s;
+            font-weight:bold;
+        }
+
+        .all-btn{
+            background:#ff9933;
+        }
+
+        .vowel-btn{
+            background:#ffffff;
+            color:black;
+            border:2px solid #ccc;
+        }
+
+        .consonant-btn{
+            background:#138808;
+        }
+
+        button:hover{
+            transform:scale(1.05);
+        }
+
+        .states{
+            display:flex;
+            flex-wrap:wrap;
+            justify-content:center;
+            gap:15px;
+        }
+
+        .card{
+            padding:12px 18px;
+            border-radius:10px;
+            font-weight:bold;
+            transition:0.3s;
+        }
+
+        /* All States = Saffron */
+
+        .all{
+            background:#ff9933;
+            color:white;
+        }
+
+        /* Vowel States = White */
+
+        .vowel{
+            background:white;
+            color:black;
+            border:2px solid #ccc;
+        }
+
+        /* Consonant States = Green */
+
+        .consonant{
+            background:#138808;
+            color:white;
+        }
+
+        .card:hover{
+            transform:scale(1.08);
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Know Your India </h1>
+
+        <div class="flag">🟧 ⚪ 🟩</div>
+
+        <p>
+            Explore Indian States by Vowel and Consonant Names
+        </p>
+
+        <div class="buttons">
+
+            <button class="all-btn"
+            onclick="showAll()">
+                Show All States
+            </button>
+
+            <button class="vowel-btn"
+            onclick="showVowel()">
+                Vowel States
+            </button>
+
+            <button class="consonant-btn"
+            onclick="showConsonant()">
+                Consonant States
+            </button>
+
+        </div>
+
+        <div class="states" id="output"></div>
+
+    </div>
+
+    <script>
+
+        let states = [
+
+            "Andhra Pradesh",
+            "Arunachal Pradesh",
+            "Assam",
+            "Bihar",
+            "Chhattisgarh",
+            "Goa",
+            "Gujarat",
+            "Haryana",
+            "Himachal Pradesh",
+            "Jharkhand",
+            "Karnataka",
+            "Kerala",
+            "Madhya Pradesh",
+            "Maharashtra",
+            "Manipur",
+            "Meghalaya",
+            "Mizoram",
+            "Nagaland",
+            "Odisha",
+            "Punjab",
+            "Rajasthan",
+            "Sikkim",
+            "Tamil Nadu",
+            "Telangana",
+            "Tripura",
+            "Uttar Pradesh",
+            "Uttarakhand",
+            "West Bengal"
+
+        ];
+
+        function displayStates(list, className){
+
+            let html = "";
+
+            list.forEach(function(state){
+
+                html +=
+                `<div class="card ${className}">
+                    ${state}
+                </div>`;
+            });
+
+            document.getElementById("output").innerHTML =
+            html;
+        }
+
+        // Show All States
+
+        function showAll(){
+
+            displayStates(states, "all");
+        }
+
+        // Show Vowel States
+
+        function showVowel(){
+
+            let vowelStates = states.filter(function(state){
+
+                return /^[AEIOU]/i.test(state);
+
+            });
+
+            displayStates(vowelStates, "vowel");
+        }
+
+        // Show Consonant States
+
+        function showConsonant(){
+
+            let consonantStates = states.filter(function(state){
+
+                return !/^[AEIOU]/i.test(state);
+
+            });
+
+            displayStates(consonantStates, "consonant");
+        }
+
+        // Default
+
+        showAll();
+
+    </script>
+
+</body>
+</html>
